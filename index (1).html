@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Mega Auction 2025 — Simulator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  
+  <div class="stadium-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <header>
+    <div class="hdr">
+      <div class="logo">
+        <div class="logo-icon">🏏</div>
+        <div class="logo-text">
+          <div class="logo-title">IPL Mega Auction 2025</div>
+          
+        </div>
+      </div>
+      <div class="hdr-center">
+        <div class="live-badge"><span class="pulse"></span> LIVE</div>
+        <div class="round-pill" id="round-pill">Mega Auction</div>
+      </div>
+      <button class="btn-reset" id="btn-reset">↺ Reset Auction</button>
+    </div>
+  </header>
+
+  
+  <div class="layout">
+
+   
+    <div class="stats-bar">
+      <div class="stat-tile">
+        <div class="stat-num" id="st-total">30</div>
+        <div class="stat-lbl">Total Players</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="st-pool">30</div>
+        <div class="stat-lbl">In Pool</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num c-lime" id="st-sold">0</div>
+        <div class="stat-lbl">Sold</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num c-red" id="st-unsold">0</div>
+        <div class="stat-lbl">Unsold</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="st-teams">8</div>
+        <div class="stat-lbl">Teams</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="st-spent">₹0Cr</div>
+        <div class="stat-lbl">Total Spent</div>
+      </div>
+    </div>
+
+    <div class="stage">
+
+      <div class="stage-left">
+        <div class="player-avatar" id="stage-emoji">🏏</div>
+        <div class="stage-info">
+          <div class="stage-player-name" id="stage-name">No Player Selected</div>
+          <span id="stage-role" class="role-tag" style="display:none;"></span>
+          <div class="stage-country" id="stage-country"></div>
+          <div class="stage-base" id="stage-base">← Click "Put to Auction" on any player card below</div>
+        </div>
+      </div>
+
+      <!-- Center: Bid -->
+      <div class="stage-center">
+        <div class="bid-lbl">Current Bid</div>
+        <div class="bid-amount" id="bid-amount">— Cr</div>
+        <div class="bid-leader" id="bid-leader">No bid placed</div>
+        <div class="bid-btns">
+          <button class="btn-raise" id="btn-05" disabled>+0.5 Cr</button>
+          <button class="btn-raise" id="btn-1"  disabled>+1 Cr</button>
+          <button class="btn-raise" id="btn-2"  disabled>+2 Cr</button>
+          <button class="btn-raise" id="btn-5"  disabled>+5 Cr</button>
+        </div>
+        <div class="bid-actions">
+          <button class="btn-sold"   id="btn-sold"   disabled>🔨 SOLD</button>
+          <button class="btn-unsold" id="btn-unsold" disabled>✕ UNSOLD</button>
+        </div>
+      </div>
+
+      <!-- Right: Team selector -->
+      <div class="stage-right">
+        <div class="stage-rlbl">Select Bidding Team</div>
+        <div class="team-bid-grid" id="team-bid-grid"></div>
+      </div>
+
+    </div><!-- /stage -->
+
+    <!-- TEAMS SIDEBAR -->
+    <div class="teams-col">
+      <div class="col-title">🏆 Team Budgets</div>
+      <div id="teams-container"></div>
+    </div>
+
+    <!-- PLAYERS PANEL -->
+    <div class="players-col">
+      <div class="p-controls">
+
+        <!-- Role filter tabs -->
+        <div class="filter-row" id="role-filters">
+          <button class="ftab on" data-role="all">All</button>
+          <button class="ftab" data-role="bat">Batsman</button>
+          <button class="ftab" data-role="bowl">Bowler</button>
+          <button class="ftab" data-role="ar">All-Rounder</button>
+          <button class="ftab" data-role="wk">WK</button>
+        </div>
+
+        <!-- Status filter tabs -->
+        <div class="filter-row" id="status-filters">
+          <button class="ftab on" data-status="all">All</button>
+          <button class="ftab" data-status="available">Pool</button>
+          <button class="ftab" data-status="sold">Sold</button>
+          <button class="ftab" data-status="unsold">Unsold</button>
+        </div>
+
+        <!-- Search + sort -->
+        <div class="search-sort-row">
+          <input class="search-box" id="search" type="text" placeholder="🔍 Search player or country..." />
+          <select class="sort-sel" id="sort-sel">
+            <option value="base">Sort: Base Price ↓</option>
+            <option value="name">Sort: Name A–Z</option>
+            <option value="sold">Sort: Sold Price ↓</option>
+          </select>
+        </div>
+
+      </div><!-- /p-controls -->
+
+      <!-- Player cards grid -->
+      <div class="players-grid" id="players-grid"></div>
+    </div>
+
+    <!-- AUCTION LOG -->
+    <div class="log-col">
+      <div class="col-title">📋 Auction Log</div>
+      <div class="log-box" id="log-box"></div>
+    </div>
+
+  </div><!-- /layout -->
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
